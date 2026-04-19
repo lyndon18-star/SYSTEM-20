@@ -1,0 +1,172 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.canvas.Canvas?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.*?>
+
+<StackPane fx:id="rootPane"
+           xmlns="http://javafx.com/javafx"
+           xmlns:fx="http://javafx.com/fxml"
+           fx:controller="com.gathergate.controller.LoginController"
+           styleClass="root, login-root"
+           prefWidth="1200" prefHeight="700">
+
+    <Region styleClass="login-overlay" mouseTransparent="true" maxWidth="Infinity" maxHeight="Infinity"/>
+    <Pane fx:id="backgroundPane" mouseTransparent="true" maxWidth="Infinity" maxHeight="Infinity">
+        <children>
+            <Region fx:id="nebulaBlob1" styleClass="nebula-blob"
+                    layoutX="40" layoutY="30" prefWidth="520" prefHeight="520"
+                    style="-fx-background-color: rgba(58, 130, 246, 0.24);"/>
+            <Region fx:id="nebulaBlob2" styleClass="nebula-blob"
+                    layoutX="680" layoutY="70" prefWidth="720" prefHeight="720"
+                    style="-fx-background-color: rgba(34, 197, 173, 0.20);"/>
+            <Region fx:id="nebulaBlob3" styleClass="nebula-blob"
+                    layoutX="420" layoutY="420" prefWidth="540" prefHeight="540"
+                    style="-fx-background-color: rgba(245, 186, 89, 0.16);"/>
+        </children>
+    </Pane>
+    <Canvas fx:id="starCanvas" mouseTransparent="true"/>
+    <Region styleClass="login-vignette" mouseTransparent="true" maxWidth="Infinity" maxHeight="Infinity"/>
+
+    <HBox alignment="CENTER" spacing="42" fillHeight="false" styleClass="login-shell" maxWidth="1080">
+        <padding><Insets top="30" right="34" bottom="30" left="34"/></padding>
+
+        <VBox alignment="CENTER_LEFT" spacing="24" maxWidth="520" styleClass="login-info-panel" HBox.hgrow="ALWAYS">
+            <HBox alignment="CENTER_LEFT" spacing="16">
+                <StackPane minWidth="72" minHeight="72" maxWidth="72" maxHeight="72" styleClass="login-logo-shell">
+                    <ImageView fitWidth="56" fitHeight="56" preserveRatio="true">
+                        <image><Image url="@../images/gathergate-icon.png"/></image>
+                    </ImageView>
+                </StackPane>
+                <VBox spacing="6" alignment="CENTER_LEFT">
+                    <Label text="GATHERGATE" styleClass="login-brand-title"/>
+                    <Label text="Galaxy-powered event management" styleClass="login-brand-subtitle"/>
+                </VBox>
+            </HBox>
+
+            <Label text="A modern ecosystem for organizers and participants: registration, analytics, messaging, and more."
+                   wrapText="true" styleClass="login-lead"/>
+
+            <VBox spacing="16" styleClass="login-feature-list" style="-fx-padding: 8 0 0 0;">
+                <HBox spacing="14" alignment="CENTER_LEFT">
+                    <Label text="*" styleClass="login-feature-dot"/>
+                    <Label text="Seamless registration and check-in flows" styleClass="login-feature-text"/>
+                </HBox>
+                <HBox spacing="14" alignment="CENTER_LEFT">
+                    <Label text="*" styleClass="login-feature-dot"/>
+                    <Label text="High-performance dashboards for decisions" styleClass="login-feature-text"/>
+                </HBox>
+                <HBox spacing="14" alignment="CENTER_LEFT">
+                    <Label text="*" styleClass="login-feature-dot"/>
+                    <Label text="Organizer and participant views that feel premium" styleClass="login-feature-text"/>
+                </HBox>
+            </VBox>
+        </VBox>
+
+        <VBox fx:id="formContainer"
+              alignment="TOP_CENTER" spacing="20"
+              styleClass="auth-card"
+              minWidth="340" prefWidth="420" maxWidth="460" HBox.hgrow="ALWAYS">
+
+            <Label fx:id="formTitle" text="Welcome Back" styleClass="auth-title"/>
+            <Label fx:id="formSubtitle" text="Sign in to continue to your dashboard." styleClass="auth-subtitle"/>
+
+            <VBox fx:id="loginForm" spacing="18" styleClass="auth-form-body">
+                <VBox spacing="14" styleClass="auth-form-block">
+                    <VBox spacing="7">
+                        <Label text="EMAIL" styleClass="auth-field-label"/>
+                        <TextField fx:id="emailField" promptText="you@example.com" styleClass="text-field"/>
+                    </VBox>
+
+                    <VBox spacing="7">
+                        <Label text="PASSWORD" styleClass="auth-field-label"/>
+                        <StackPane>
+                            <PasswordField fx:id="passwordField" promptText="********" styleClass="password-field"/>
+                            <TextField fx:id="passwordFieldVisible" promptText="********" styleClass="text-field" visible="false" managed="false"/>
+                            <Button fx:id="passwordToggleBtn" styleClass="eye-btn" StackPane.alignment="CENTER_RIGHT" text="Show"/>
+                        </StackPane>
+                    </VBox>
+
+                    <HBox alignment="CENTER_LEFT" styleClass="auth-aux-row">
+                        <CheckBox fx:id="rememberMeCheckbox" text="Remember session" styleClass="auth-meta"/>
+                        <Region HBox.hgrow="ALWAYS"/>
+                        <Hyperlink fx:id="forgotPasswordLink" text="Forgot password?" styleClass="auth-link"/>
+                    </HBox>
+                </VBox>
+
+                <VBox spacing="12" styleClass="auth-actions">
+                    <Button fx:id="loginBtn" text="Sign In" onAction="#handleLogin"
+                            styleClass="btn-primary" prefWidth="Infinity" maxWidth="Infinity"/>
+
+                    <Separator styleClass="auth-separator"/>
+
+                    <VBox spacing="8" alignment="CENTER">
+                        <Label text="New here?" styleClass="auth-meta"/>
+                        <Button fx:id="switchToSignupButton" text="Create Account"
+                                styleClass="btn-secondary" prefWidth="Infinity" maxWidth="Infinity"/>
+                    </VBox>
+                </VBox>
+            </VBox>
+
+            <VBox fx:id="signupForm" spacing="16" styleClass="auth-form-body" visible="false" managed="false">
+                <VBox spacing="12" styleClass="auth-form-block">
+                    <HBox spacing="10">
+                        <TextField fx:id="firstNameField" promptText="First Name" HBox.hgrow="ALWAYS" styleClass="text-field"/>
+                        <TextField fx:id="lastNameField" promptText="Last Name" HBox.hgrow="ALWAYS" styleClass="text-field"/>
+                    </HBox>
+                    <TextField fx:id="usernameField" promptText="Username" styleClass="text-field"/>
+                    <TextField fx:id="signupEmailField" promptText="Email Address" styleClass="text-field"/>
+                    <StackPane>
+                        <PasswordField fx:id="signupPasswordField" promptText="Password" styleClass="password-field"/>
+                        <TextField fx:id="signupPasswordFieldVisible" promptText="Password" styleClass="text-field" visible="false" managed="false"/>
+                        <Button fx:id="signupPasswordToggleBtn" styleClass="eye-btn" StackPane.alignment="CENTER_RIGHT" text="Show"/>
+                    </StackPane>
+                    <StackPane>
+                        <PasswordField fx:id="confirmPasswordField" promptText="Confirm Password" styleClass="password-field"/>
+                        <TextField fx:id="confirmPasswordFieldVisible" promptText="Confirm Password" styleClass="text-field" visible="false" managed="false"/>
+                        <Button fx:id="confirmPasswordToggleBtn" styleClass="eye-btn" StackPane.alignment="CENTER_RIGHT" text="Show"/>
+                    </StackPane>
+                    <ComboBox fx:id="roleComboBox" promptText="Select Role" maxWidth="Infinity" styleClass="combo-box"/>
+                </VBox>
+
+                <VBox spacing="10" styleClass="auth-actions">
+                    <Button fx:id="signupBtn" text="Sign Up" onAction="#handleSignup"
+                            styleClass="btn-primary" prefWidth="Infinity" maxWidth="Infinity"/>
+                    <Button fx:id="switchToLoginButton" text="Back to Login"
+                            styleClass="btn-secondary" prefWidth="Infinity" maxWidth="Infinity"/>
+                </VBox>
+            </VBox>
+
+            <VBox fx:id="forgotPasswordForm" spacing="16" styleClass="auth-form-body" visible="false" managed="false">
+                <VBox spacing="12" styleClass="auth-form-block">
+                    <TextField fx:id="resetEmailField" promptText="Reset email" styleClass="text-field"/>
+                    <StackPane>
+                        <PasswordField fx:id="newPasswordField" promptText="New password" styleClass="password-field"/>
+                        <TextField fx:id="newPasswordFieldVisible" promptText="New password" styleClass="text-field" visible="false" managed="false"/>
+                        <Button fx:id="newPasswordToggleBtn" styleClass="eye-btn" StackPane.alignment="CENTER_RIGHT" text="Show"/>
+                    </StackPane>
+                    <StackPane>
+                        <PasswordField fx:id="confirmNewPasswordField" promptText="Confirm new password" styleClass="password-field"/>
+                        <TextField fx:id="confirmNewPasswordFieldVisible" promptText="Confirm new password" styleClass="text-field" visible="false" managed="false"/>
+                        <Button fx:id="confirmNewPasswordToggleBtn" styleClass="eye-btn" StackPane.alignment="CENTER_RIGHT" text="Show"/>
+                    </StackPane>
+                </VBox>
+
+                <VBox spacing="12" styleClass="auth-actions">
+                    <Button fx:id="resetBtn" text="Reset Password" onAction="#handleResetPassword"
+                            styleClass="btn-primary" prefWidth="Infinity" maxWidth="Infinity"/>
+
+                    <Separator styleClass="auth-separator"/>
+
+                    <VBox alignment="CENTER" spacing="10">
+                        <Hyperlink fx:id="backToLoginFromResetBtn" text="Back to Login" onAction="#switchToLogin" styleClass="auth-link"/>
+                    </VBox>
+                </VBox>
+            </VBox>
+        </VBox>
+    </HBox>
+
+</StackPane>

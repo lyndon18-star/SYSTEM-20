@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+
+<BorderPane xmlns="http://javafx.com/javafx"
+            xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.gathergate.controller.RegistrationsController"
+            fx:id="root" minWidth="800" minHeight="500"
+            styleClass="page-root">
+
+    <!-- Registration Header Perspective -->
+    <top>
+        <HBox spacing="14" styleClass="page-header">
+            <VBox spacing="4">
+                <Label fx:id="pageTitle" text="Guest Registry" styleClass="page-title" style="-fx-font-size: 26px;"/>
+                <Label text="Portfolio of all participant enrollments." styleClass="page-subtitle"/>
+            </VBox>
+            
+            <Region HBox.hgrow="ALWAYS"/>
+
+            <HBox spacing="10" alignment="CENTER_RIGHT">
+                <Button fx:id="toggleViewBtn" text="Toggle Bookings/Registry" onAction="#handleToggleView"
+                        styleClass="btn-nav-vibrant" style="-fx-font-size: 11px; -fx-padding: 8 16; -fx-border-radius: 8;"/>
+                <Button fx:id="backBtn" onAction="#handleBack" text="Back"
+                        styleClass="btn-secondary" style="-fx-padding: 8 20; -fx-font-size: 12px; -fx-min-width: 100;">
+                </Button>
+            </HBox>
+        </HBox>
+    </top>
+
+    <center>
+        <VBox spacing="32" styleClass="page-content">
+            <!-- Unified Registration Container (Slate & Snow) -->
+            <VBox spacing="0" VBox.vgrow="ALWAYS" styleClass="card-surface" style="-fx-padding: 0;">
+                
+                <!-- Table Header & Intelligence -->
+                <HBox styleClass="card-header">
+                    <HBox spacing="16" style="-fx-alignment: CENTER_LEFT;">
+                        <Region styleClass="inline-icon, icon-search"/>
+                        <TextField fx:id="searchField" promptText="Filter by name or event..."
+                                   prefWidth="350" styleClass="text-field"/>
+                    </HBox>
+                    <Region HBox.hgrow="ALWAYS"/>
+                    <Label fx:id="regCountLabel" styleClass="badge-pill"/>
+                </HBox>
+
+                <TableView fx:id="registrationsTable" prefHeight="450" maxWidth="Infinity" VBox.vgrow="ALWAYS"
+                           styleClass="table-view">
+                    <columns>
+                        <TableColumn text="EVENT TITLE"   fx:id="colEvent"    minWidth="250" maxWidth="Infinity" sortable="false"/>
+                        <TableColumn text="PARTICIPANT"   fx:id="colUser"     minWidth="180" maxWidth="Infinity" sortable="false"/>
+                        <TableColumn text="TICKET TYPE"   fx:id="colTicket"   minWidth="120" maxWidth="Infinity" sortable="false"/>
+                        <TableColumn text="ENROLL DATE"   fx:id="colDate"     minWidth="150" maxWidth="Infinity" sortable="false"/>
+                        <TableColumn text="STATUS"        fx:id="colStatus"   minWidth="120" maxWidth="Infinity" sortable="false"/>
+                        <TableColumn text="ACTIONS"       fx:id="colAction"   minWidth="120" maxWidth="Infinity" sortable="false"/>
+                    </columns>
+                    <placeholder>
+                        <Label text="No registry entries. Registrants will appear here once processed." styleClass="label-placeholder"/>
+                    </placeholder>
+                </TableView>
+            </VBox>
+        </VBox>
+    </center>
+</BorderPane>

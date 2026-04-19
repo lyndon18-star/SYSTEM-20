@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.shape.Circle?>
+
+<BorderPane xmlns="http://javafx.com/javafx"
+            xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.gathergate.controller.SettingsController"
+            fx:id="root" minWidth="900" minHeight="620"
+            styleClass="page-root">
+
+    <top>
+        <HBox spacing="14" styleClass="page-header">
+            <VBox spacing="4">
+                <Label text="Settings" styleClass="page-title"/>
+                <Label text="Manage account profile and security preferences." styleClass="page-subtitle"/>
+            </VBox>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Button fx:id="backBtn" onAction="#handleBack" text="Back" styleClass="btn-secondary"/>
+        </HBox>
+    </top>
+
+    <center>
+        <ScrollPane fitToWidth="true" hbarPolicy="NEVER" style="-fx-background-color: transparent; -fx-border-color: transparent;">
+            <VBox spacing="22" styleClass="page-content">
+
+                <VBox spacing="16" styleClass="card-surface" style="-fx-padding: 24;">
+                    <Label text="Profile" styleClass="card-header-label"/>
+                    <HBox spacing="14" alignment="CENTER_LEFT" styleClass="settings-profile-hero">
+                        <StackPane styleClass="settings-avatar-frame" prefWidth="86" prefHeight="86" maxWidth="86" maxHeight="86">
+                            <Circle fx:id="settingsAvatarCircle" radius="36" fill="TRANSPARENT" styleClass="settings-avatar-core"/>
+                            <Region fx:id="settingsAvatarGlyph" styleClass="settings-avatar-figure"/>
+                        </StackPane>
+                        <VBox spacing="4">
+                            <Label fx:id="accountNameLabel" text="Account Name" styleClass="card-header-label"/>
+                            <Label fx:id="accountRoleLabel" text="Member profile" styleClass="page-subtitle"/>
+                        </VBox>
+                    </HBox>
+                    <Separator/>
+
+                    <HBox spacing="14">
+                        <VBox spacing="8" HBox.hgrow="ALWAYS">
+                            <Label text="First Name" styleClass="section-kicker"/>
+                            <TextField fx:id="firstNameField" promptText="John" styleClass="text-field"/>
+                        </VBox>
+                        <VBox spacing="8" HBox.hgrow="ALWAYS">
+                            <Label text="Last Name" styleClass="section-kicker"/>
+                            <TextField fx:id="lastNameField" promptText="Doe" styleClass="text-field"/>
+                        </VBox>
+                    </HBox>
+
+                    <VBox spacing="8">
+                        <Label text="Email" styleClass="section-kicker"/>
+                        <TextField fx:id="emailField" promptText="you@example.com" styleClass="text-field"/>
+                    </VBox>
+
+                    <HBox alignment="CENTER_RIGHT">
+                        <Button text="Update Profile" onAction="#handleUpdateProfile" styleClass="btn-primary"/>
+                    </HBox>
+                </VBox>
+
+                <VBox spacing="16" styleClass="card-surface" style="-fx-padding: 24;">
+                    <Label text="Security" styleClass="card-header-label"/>
+                    <Separator/>
+
+                    <VBox spacing="8">
+                        <Label text="Current Password" styleClass="section-kicker"/>
+                        <PasswordField fx:id="currentPasswordField" styleClass="password-field"/>
+                    </VBox>
+
+                    <VBox spacing="8">
+                        <Label text="New Password" styleClass="section-kicker"/>
+                        <PasswordField fx:id="newPasswordField" styleClass="password-field"/>
+                    </VBox>
+
+                    <HBox alignment="CENTER_RIGHT">
+                        <Button text="Update Security" onAction="#handleUpdateSecurity" styleClass="btn-primary"/>
+                    </HBox>
+                </VBox>
+
+                <Region prefHeight="20"/>
+            </VBox>
+        </ScrollPane>
+    </center>
+</BorderPane>

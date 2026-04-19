@@ -1,0 +1,209 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.shape.Circle?>
+<?import javafx.geometry.Insets?>
+
+<BorderPane fx:id="root" xmlns="http://javafx.com/javafx"
+            xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.gathergate.controller.DashboardController"
+            minWidth="1050" minHeight="680"
+            styleClass="page-root, dashboard-root-shell">
+
+    <top>
+        <HBox spacing="14" fx:id="topBar" styleClass="page-header, topbar-luxury">
+            <StackPane styleClass="brand-chip">
+                <ImageView fitHeight="26" preserveRatio="true">
+                    <image>
+                        <Image url="@../images/gathergate-icon-64.png"/>
+                    </image>
+                </ImageView>
+            </StackPane>
+            <VBox alignment="CENTER_LEFT" spacing="2">
+                <Label text="GATHERGATE" styleClass="page-title, topbar-brand"/>
+                <Label text="Event Management" styleClass="page-subtitle"/>
+            </VBox>
+
+            <Region HBox.hgrow="ALWAYS"/>
+
+            <Button text="Create Event" fx:id="createEventBtn" onAction="#handleCreateEvent"
+                    styleClass="btn-primary, topbar-cta"/>
+
+            <StackPane>
+                <Button fx:id="notificationBtn" text="" onAction="#handleNotifications"
+                        styleClass="btn-secondary, icon-btn" contentDisplay="GRAPHIC_ONLY">
+                    <graphic>
+                        <StackPane styleClass="action-icon-chip">
+                            <Region styleClass="action-icon, icon-bell"/>
+                        </StackPane>
+                    </graphic>
+                </Button>
+                <Label fx:id="notificationBadge" visible="false"
+                       styleClass="notification-badge"
+                       StackPane.alignment="TOP_RIGHT"/>
+            </StackPane>
+
+            <Button fx:id="userMenuBtn" onAction="#handleUserMenu"
+                    styleClass="btn-secondary, user-menu-btn">
+                <graphic>
+                    <HBox spacing="10" alignment="CENTER" styleClass="user-chip">
+                        <StackPane minWidth="34" minHeight="34" maxWidth="34" maxHeight="34" styleClass="header-avatar-frame">
+                            <Circle fx:id="headerAvatarCircle" radius="14" fill="TRANSPARENT"/>
+                            <Region fx:id="headerAvatarGlyph" styleClass="header-avatar-figure"/>
+                        </StackPane>
+                        <VBox alignment="CENTER_LEFT" spacing="1">
+                            <Label fx:id="userNameLabel" text="Executive" styleClass="page-title, user-name-label"/>
+                            <Label fx:id="roleTagLabel" styleClass="page-subtitle, user-role-label"/>
+                        </VBox>
+                    </HBox>
+                </graphic>
+            </Button>
+        </HBox>
+    </top>
+
+    <center>
+        <HBox>
+            <VBox spacing="6" styleClass="sidebar-nebula" prefWidth="250">
+                <padding><Insets top="24" right="14" bottom="24" left="14"/></padding>
+
+                <Label text="CORE SYSTEMS" styleClass="section-kicker" style="-fx-padding: 4 0 6 12;"/>
+                <Button fx:id="dashboardBtn" styleClass="btn-nav-vibrant, btn-nav-active, nav-btn" prefWidth="Infinity" maxWidth="Infinity" alignment="BASELINE_LEFT" onAction="#onNavDashboard">
+                    <graphic>
+                        <StackPane styleClass="nav-icon-chip">
+                            <Region styleClass="nav-icon, icon-dashboard"/>
+                        </StackPane>
+                    </graphic>
+                    <text>Executive Dashboard</text>
+                </Button>
+                <Button fx:id="eventsBtn" styleClass="btn-nav-vibrant, nav-btn" prefWidth="Infinity" maxWidth="Infinity" alignment="BASELINE_LEFT" onAction="#onNavEvents">
+                    <graphic>
+                        <StackPane styleClass="nav-icon-chip">
+                            <Region styleClass="nav-icon, icon-events"/>
+                        </StackPane>
+                    </graphic>
+                    <text>My Events</text>
+                </Button>
+                <Button fx:id="browseEventsBtn" styleClass="btn-nav-vibrant, nav-btn" prefWidth="Infinity" maxWidth="Infinity" alignment="BASELINE_LEFT" onAction="#onNavBrowse">
+                    <graphic>
+                        <StackPane styleClass="nav-icon-chip">
+                            <Region styleClass="nav-icon, icon-discover"/>
+                        </StackPane>
+                    </graphic>
+                    <text>Discover Events</text>
+                </Button>
+
+                <Label fx:id="manageLabel" text="MANAGEMENT" styleClass="section-kicker" style="-fx-padding: 18 0 6 12;"/>
+                <Button fx:id="registrationsBtn" styleClass="btn-nav-vibrant, nav-btn" prefWidth="Infinity" maxWidth="Infinity" alignment="BASELINE_LEFT" onAction="#onNavRegistrations">
+                    <graphic>
+                        <StackPane styleClass="nav-icon-chip">
+                            <Region styleClass="nav-icon, icon-registrations"/>
+                        </StackPane>
+                    </graphic>
+                    <text>Guest Registry</text>
+                </Button>
+
+                <Label fx:id="insightsLabel" text="COMMUNICATION" styleClass="section-kicker" style="-fx-padding: 18 0 6 12;"/>
+                <Button fx:id="messengerBtn" styleClass="btn-nav-vibrant, nav-btn" prefWidth="Infinity" maxWidth="Infinity" alignment="BASELINE_LEFT" onAction="#onNavMessenger">
+                    <graphic>
+                        <StackPane styleClass="nav-icon-chip">
+                            <Region styleClass="nav-icon, icon-messenger"/>
+                        </StackPane>
+                    </graphic>
+                    <text>Messenger</text>
+                </Button>
+
+                <Region VBox.vgrow="ALWAYS"/>
+
+                <Button onAction="#handleSettings" styleClass="btn-nav-vibrant, nav-btn" prefWidth="Infinity" maxWidth="Infinity" alignment="BASELINE_LEFT">
+                    <graphic>
+                        <StackPane styleClass="nav-icon-chip">
+                            <Region styleClass="nav-icon, icon-settings"/>
+                        </StackPane>
+                    </graphic>
+                    <text>System Configuration</text>
+                </Button>
+            </VBox>
+
+            <ScrollPane fitToWidth="true" HBox.hgrow="ALWAYS" styleClass="page-scroll" hbarPolicy="NEVER">
+                <VBox spacing="24" styleClass="page-content">
+
+                    <HBox alignment="CENTER_LEFT" styleClass="section-title-row">
+                        <VBox spacing="4">
+                            <Label text="Dashboard" styleClass="page-title"/>
+                            <Label text="Live operational summary" styleClass="page-subtitle"/>
+                        </VBox>
+                        <Region HBox.hgrow="ALWAYS"/>
+                        <HBox fx:id="dashboardActionsBox" alignment="CENTER_RIGHT" spacing="10">
+                            <Button text="Export" onAction="#handleExportReport" styleClass="btn-secondary">
+                                <graphic>
+                                    <StackPane styleClass="action-icon-chip">
+                                        <Region styleClass="action-icon, icon-download"/>
+                                    </StackPane>
+                                </graphic>
+                            </Button>
+                            <Button text="Import" onAction="#handleImportData" styleClass="btn-secondary">
+                                <graphic>
+                                    <StackPane styleClass="action-icon-chip">
+                                        <Region styleClass="action-icon, icon-upload"/>
+                                    </StackPane>
+                                </graphic>
+                            </Button>
+                        </HBox>
+                    </HBox>
+
+                    <HBox fx:id="metricsRow" spacing="14">
+                        <VBox spacing="10" HBox.hgrow="ALWAYS" styleClass="luxury-card, metric-card, metric-card-cyan">
+                            <Label fx:id="metricTitle1" text="TOTAL REGISTRATIONS" styleClass="label-metric-title"/>
+                            <Label fx:id="totalRegistrationsLabel" styleClass="label-metric-value"/>
+                            <Label fx:id="regTrendLabel" text="Summary View" styleClass="page-subtitle"/>
+                        </VBox>
+
+                        <VBox spacing="10" HBox.hgrow="ALWAYS" styleClass="luxury-card, metric-card, metric-card-violet">
+                            <Label fx:id="metricTitle2" text="TOTAL ATTENDANCE" styleClass="label-metric-title"/>
+                            <Label fx:id="pendingPaymentsLabel" styleClass="label-metric-value"/>
+                            <Label fx:id="pendingTrendLabel" text="Real-time check-ins" styleClass="page-subtitle"/>
+                        </VBox>
+
+                        <VBox spacing="10" HBox.hgrow="ALWAYS" styleClass="luxury-card, metric-card, metric-card-gold">
+                            <Label fx:id="metricTitle3" text="TOTAL EVENTS CREATED" styleClass="label-metric-title"/>
+                            <Label fx:id="netRevenueLabel" text="0" styleClass="label-metric-value, compact-metric-value"/>
+                            <Label fx:id="revenueTrendLabel" text="Select an event for details" styleClass="page-subtitle"/>
+                        </VBox>
+                    </HBox>
+
+                    <VBox spacing="0" styleClass="card-surface" VBox.vgrow="ALWAYS" style="-fx-padding: 0;">
+                        <HBox styleClass="card-header">
+                            <VBox spacing="3">
+                                <Label text="Active Events" styleClass="card-header-label"/>
+                                <Label text="Inventory of upcoming and ongoing events." styleClass="page-subtitle"/>
+                            </VBox>
+                            <Region HBox.hgrow="ALWAYS"/>
+                            <Label fx:id="eventCountLabel" styleClass="badge-pill"/>
+                        </HBox>
+
+                        <TableView fx:id="upcomingEventsTable" prefHeight="390"
+                                   maxWidth="Infinity" VBox.vgrow="ALWAYS"
+                                   styleClass="table-view">
+                            <columns>
+                                <TableColumn text="EVENT TITLE"   fx:id="colTitle"         minWidth="240" maxWidth="Infinity" sortable="false"/>
+                                <TableColumn text="SCHEDULE"      fx:id="colDate"          minWidth="160" maxWidth="Infinity" sortable="false"/>
+                                <TableColumn text="GUESTS"        fx:id="colRegistrations" minWidth="120" maxWidth="Infinity" sortable="false"/>
+                                <TableColumn text="STATUS"        fx:id="colStatus"        minWidth="140" maxWidth="Infinity" sortable="false"/>
+                                <TableColumn text="UTILIZATION"   fx:id="colCapacity"      minWidth="120" maxWidth="Infinity" sortable="false"/>
+                            </columns>
+                            <placeholder>
+                                <Label fx:id="tablePlaceholder"
+                                       text="No active events found."
+                                       styleClass="label-placeholder"/>
+                            </placeholder>
+                        </TableView>
+                    </VBox>
+                </VBox>
+            </ScrollPane>
+        </HBox>
+    </center>
+
+</BorderPane>

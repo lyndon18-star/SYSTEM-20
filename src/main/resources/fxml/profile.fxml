@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.shape.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx"
+            xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.gathergate.controller.ProfileController"
+            fx:id="root" minWidth="940" minHeight="680"
+            styleClass="page-root">
+
+    <top>
+        <HBox spacing="14" styleClass="page-header">
+            <VBox spacing="4">
+                <Label text="Profile" styleClass="page-title"/>
+                <Label text="Manage your account identity and contact details." styleClass="page-subtitle"/>
+            </VBox>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Button fx:id="backBtn" onAction="#handleBack" text="Back" styleClass="btn-secondary"/>
+        </HBox>
+    </top>
+
+    <center>
+        <ScrollPane fitToWidth="true" hbarPolicy="NEVER" style="-fx-background-color: transparent; -fx-border-color: transparent;">
+            <VBox spacing="24" styleClass="page-content" style="-fx-alignment: TOP_CENTER;">
+
+                <VBox spacing="24" maxWidth="860" styleClass="card-surface" style="-fx-padding: 28;">
+                    <HBox spacing="24" alignment="CENTER_LEFT">
+                        <VBox alignment="CENTER" spacing="10">
+                            <StackPane styleClass="profile-avatar-frame" prefWidth="168" prefHeight="168" maxWidth="168" maxHeight="168">
+                                <Circle fx:id="profileCircle" radius="74" fill="TRANSPARENT" styleClass="profile-avatar-core"/>
+                                <Region fx:id="defaultAvatarGlyph" styleClass="profile-avatar-figure"/>
+                                <Button text="Upload" onAction="#handleUploadImage"
+                                        StackPane.alignment="BOTTOM_RIGHT"
+                                        styleClass="btn-primary, profile-upload-btn"/>
+                            </StackPane>
+                            <Label fx:id="usernameLabel" text="@username" styleClass="page-subtitle"/>
+                        </VBox>
+
+                        <VBox spacing="12" HBox.hgrow="ALWAYS">
+                            <Label text="Account Identity" styleClass="card-header-label"/>
+                            <Label fx:id="fullNameLabel" text="Loading..." styleClass="page-title, profile-name"/>
+                            <HBox fx:id="roleBadge" alignment="CENTER_LEFT" styleClass="badge-pill, role-pill" maxWidth="220">
+                                <Label fx:id="roleLabel" text="ORGANIZER" style="-fx-font-weight: 700;"/>
+                            </HBox>
+                        </VBox>
+                    </HBox>
+
+                    <Separator/>
+
+                    <GridPane hgap="18" vgap="14">
+                        <columnConstraints>
+                            <ColumnConstraints percentWidth="50"/>
+                            <ColumnConstraints percentWidth="50"/>
+                        </columnConstraints>
+
+                        <VBox spacing="8" GridPane.columnIndex="0" GridPane.rowIndex="0">
+                            <Label text="Age" styleClass="section-kicker"/>
+                            <Spinner fx:id="ageSpinner" editable="true" maxWidth="Infinity" styleClass="spinner"/>
+                        </VBox>
+
+                        <VBox spacing="8" GridPane.columnIndex="1" GridPane.rowIndex="0">
+                            <Label text="Gender" styleClass="section-kicker"/>
+                            <ComboBox fx:id="genderCombo" maxWidth="Infinity" styleClass="combo-box"/>
+                        </VBox>
+
+                        <VBox spacing="8" GridPane.columnSpan="2" GridPane.rowIndex="1">
+                            <Label text="Bio" styleClass="section-kicker"/>
+                            <TextArea fx:id="bioArea" prefHeight="110" wrapText="true"
+                                      promptText="Tell people about yourself" styleClass="text-area"/>
+                        </VBox>
+
+                        <VBox spacing="8" GridPane.columnSpan="2" GridPane.rowIndex="2">
+                            <Label text="Phone" styleClass="section-kicker"/>
+                            <TextField fx:id="phoneField" styleClass="text-field"
+                                       promptText="Enter your contact number"/>
+                        </VBox>
+                    </GridPane>
+
+                    <HBox alignment="CENTER_RIGHT">
+                        <Button onAction="#handleSave" text="Save Changes" styleClass="btn-primary"/>
+                    </HBox>
+                </VBox>
+            </VBox>
+        </ScrollPane>
+    </center>
+</BorderPane>

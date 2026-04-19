@@ -1,0 +1,17 @@
+# GatherGate Database Configuration (Example)
+#
+# Copy this file to `gathergate.properties` and adjust as needed.
+#
+# Default (recommended for this project folder):
+# - Uses the bundled local MySQL data directory: `.local-mysql/data`
+# - Runs MySQL on port 3307 (to avoid conflicts with existing MySQL services on 3306)
+
+db.driver=com.mysql.cj.jdbc.Driver
+db.url=jdbc:mysql://127.0.0.1:3307/gathergate?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC
+db.user=root
+db.password=
+
+# Optional pool tuning
+db.pool.maxSize=5
+db.pool.minIdle=1
+

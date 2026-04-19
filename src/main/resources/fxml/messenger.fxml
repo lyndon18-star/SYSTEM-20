@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.shape.Circle?>
+<?import javafx.geometry.Insets?>
+
+<VBox fx:id="root" xmlns="http://javafx.com/javafx"
+      xmlns:fx="http://javafx.com/fxml"
+      fx:controller="com.gathergate.controller.MessengerController"
+      spacing="0" styleClass="messenger-root" VBox.vgrow="ALWAYS">
+
+    <!-- Header Section -->
+    <HBox spacing="14" styleClass="messenger-header">
+        <VBox spacing="8">
+            <Label text="Global Messenger" styleClass="messenger-title"/>
+            <Label text="Communicate directly with participants and organizers across the GatherGate network."
+                   styleClass="messenger-subtitle"/>
+        </VBox>
+        <Region HBox.hgrow="ALWAYS"/>
+        <Button fx:id="backBtn" onAction="#handleBack" text="Back"
+                styleClass="btn-secondary">
+        </Button>
+    </HBox>
+
+    <!-- Main Messenger Area -->
+    <HBox spacing="18" VBox.vgrow="ALWAYS" style="-fx-padding: 0 24 24 24;">
+        <!-- Left: Contacts List -->
+        <VBox minWidth="220" prefWidth="272" maxWidth="320" styleClass="messenger-sidebar">
+            <HBox styleClass="messenger-sidebar-header">
+                <Label text="Contacts" styleClass="card-header-label"/>
+            </HBox>
+            
+            <VBox styleClass="messenger-sidebar-search">
+                <TextField fx:id="searchUserInput" promptText="Search username..." styleClass="messenger-search-field" />
+            </VBox>
+
+            <ListView fx:id="contactsList" VBox.vgrow="ALWAYS" styleClass="messenger-contacts-list"/>
+        </VBox>
+
+        <!-- Right: Chat Area -->
+        <VBox VBox.vgrow="ALWAYS" HBox.hgrow="ALWAYS" styleClass="messenger-chat-area">
+            <!-- Chat Header -->
+            <HBox styleClass="messenger-chat-header">
+                <StackPane styleClass="chat-header-avatar-shell">
+                    <Circle fx:id="chatHeaderAvatarCircle" radius="16" styleClass="chat-header-avatar-core" fill="TRANSPARENT"/>
+                    <Region fx:id="chatHeaderAvatarGlyph" styleClass="chat-header-avatar-figure"/>
+                </StackPane>
+                <Label fx:id="chatHeaderName" text="Select a contact to start messaging" styleClass="card-header-label"/>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Button fx:id="refreshBtn" text="Refresh" styleClass="btn-secondary, btn-mini" onAction="#handleRefresh"/>
+            </HBox>
+
+            <!-- Messages Area -->
+            <ScrollPane fx:id="messagesScrollPane" fitToWidth="true" VBox.vgrow="ALWAYS" hbarPolicy="NEVER" styleClass="messenger-scroll-pane">
+                <VBox fx:id="messagesContainer" spacing="12" style="-fx-padding: 24;"/>
+            </ScrollPane>
+
+            <!-- Input Area -->
+            <HBox spacing="12" styleClass="messenger-input-area">
+                <Button fx:id="attachBtn" text="Attach" styleClass="btn-secondary, btn-mini" onAction="#handleAttachFile"/>
+                <TextField fx:id="messageInputField" promptText="Type a message..." HBox.hgrow="ALWAYS" styleClass="messenger-chat-input" onAction="#handleSend"/>
+                <Button fx:id="sendBtn" text="Send" styleClass="btn-primary" onAction="#handleSend"/>
+            </HBox>
+        </VBox>
+    </HBox>
+</VBox>

@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+
+<BorderPane xmlns="http://javafx.com/javafx"
+            xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.gathergate.controller.BrowseEventsController"
+            fx:id="root" minWidth="800" minHeight="500"
+            styleClass="page-root">
+
+    <!-- Search & Navigation Perspective -->
+    <top>
+        <HBox spacing="14" styleClass="page-header">
+            <VBox spacing="4">
+                <Label text="Discover Events" styleClass="page-title" style="-fx-font-size: 26px;"/>
+                <Label text="Explore premium events and join the ecosystem." styleClass="page-subtitle"/>
+            </VBox>
+            
+            <Region HBox.hgrow="ALWAYS"/>
+            
+            <Button fx:id="backBtn" onAction="#handleBack" text="Back"
+                    styleClass="btn-secondary" style="-fx-padding: 8 20; -fx-font-size: 12px; -fx-min-width: 100;">
+            </Button>
+        </HBox>
+    </top>
+
+    <center>
+        <VBox spacing="32" styleClass="page-content">
+            <!-- Unified Event Discovery Container (Slate & Snow) -->
+            <VBox spacing="0" VBox.vgrow="ALWAYS" styleClass="card-surface" style="-fx-padding: 0;">
+                
+                <!-- Table Header & Filter Logic -->
+                <FlowPane hgap="12" vgap="10" rowValignment="CENTER" styleClass="card-header">
+                    <HBox spacing="10" style="-fx-alignment: CENTER_LEFT;">
+                        <Region styleClass="inline-icon, icon-search"/>
+                        <TextField fx:id="searchField" promptText="Search active events..."
+                                   prefWidth="230" styleClass="text-field"/>
+                    </HBox>
+                    
+                    <ComboBox fx:id="dateFilterCombo" promptText="Any Date" prefWidth="145" styleClass="combo-box"/>
+                    <ComboBox fx:id="categoryCombo" promptText="All Categories" prefWidth="145" styleClass="combo-box"/>
+                    
+                    <HBox spacing="8" style="-fx-alignment: CENTER_LEFT;">
+                        <TextField fx:id="joinCodeField" promptText="Enter join code..." 
+                                   prefWidth="150" styleClass="text-field"/>
+                        <Button fx:id="joinPrivateBtn" onAction="#handleJoinPrivate" text="Join"
+                                styleClass="btn-primary" style="-fx-padding: 8 14;"/>
+                    </HBox>
+                    
+                    <Label fx:id="eventCountLabel" styleClass="badge-pill"/>
+                </FlowPane>
+
+                <TableView fx:id="eventsTable" prefHeight="450" maxWidth="Infinity" VBox.vgrow="ALWAYS"
+                           styleClass="table-view">
+                    <columns>
+                        <TableColumn text="EVENT TITLE"   fx:id="colTitle"         minWidth="250" maxWidth="Infinity" sortable="false"/>
+                        <TableColumn text="SCHEDULE"      fx:id="colDate"          minWidth="160" maxWidth="Infinity" sortable="false"/>
+                        <TableColumn text="AVAILABLE"     fx:id="colCapacity"      minWidth="120" maxWidth="Infinity" sortable="false"/>
+                        <TableColumn text="ACCESS"        fx:id="colStatus"        minWidth="140" maxWidth="Infinity" sortable="false"/>
+                        <TableColumn text="ACTIONS"       fx:id="colActions"       minWidth="140" maxWidth="Infinity" sortable="false"/>
+                    </columns>
+                    <placeholder>
+                        <Label text="Discovery mode empty. Check back specifically for new events." styleClass="label-placeholder"/>
+                    </placeholder>
+                </TableView>
+            </VBox>
+        </VBox>
+    </center>
+</BorderPane>

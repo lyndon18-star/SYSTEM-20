@@ -1,0 +1,148 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+
+<BorderPane xmlns="http://javafx.com/javafx"
+            xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.gathergate.controller.CreateEventController"
+            fx:id="root" minWidth="800" minHeight="600"
+            styleClass="page-root">
+
+    <!-- Form Top Insight (Slate & Snow) -->
+    <top>
+        <HBox spacing="14" styleClass="page-header">
+            <VBox spacing="4">
+                <Label text="Create New Event" styleClass="page-title" style="-fx-font-size: 28px;"/>
+                <Label text="Define the parameters for your executive event." styleClass="page-subtitle"/>
+            </VBox>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Button fx:id="backBtn" onAction="#handleBack" text="Cancel"
+                    styleClass="btn-secondary" style="-fx-padding: 8 20; -fx-font-size: 12px;"/>
+        </HBox>
+    </top>
+
+    <center>
+        <ScrollPane fitToWidth="true" styleClass="page-root" style="-fx-background-color: transparent; -fx-border-color: transparent;" hbarPolicy="NEVER">
+            <VBox spacing="32" styleClass="page-content" style="-fx-alignment: TOP_CENTER;">
+
+                <!-- Form Card Container (Slate & Snow) -->
+                <VBox spacing="32" styleClass="card-surface" maxWidth="750" style="-fx-padding: 45;">
+                    
+                    <!-- Section: Core Details -->
+                    <VBox spacing="20">
+                        <HBox spacing="10" style="-fx-alignment: CENTER_LEFT;">
+                            <Region styleClass="inline-icon, icon-settings"/>
+                            <Label text="CORE SPECIFICATIONS" styleClass="page-subtitle" style="-fx-font-size: 11px; -fx-font-weight: bold; -fx-letter-spacing: 1.5;"/>
+                        </HBox>
+                        
+                        <VBox spacing="10">
+                            <Label text="Event Title" styleClass="page-title" style="-fx-font-size: 14px;"/>
+                            <TextField fx:id="eventTitleField" promptText="e.g. Global Tech Summit 2026" styleClass="text-field"/>
+                        </VBox>
+                        
+                        <HBox spacing="30">
+                            <VBox spacing="10" HBox.hgrow="ALWAYS">
+                                <Label text="CATEGORY" styleClass="page-title" style="-fx-font-size: 11px;"/>
+                                <ComboBox fx:id="categoryCombo" maxWidth="Infinity" styleClass="combo-box"/>
+                            </VBox>
+                            <VBox spacing="10" HBox.hgrow="ALWAYS">
+                                <Label text="GUEST CAPACITY" styleClass="page-title" style="-fx-font-size: 11px;"/>
+                                <Spinner fx:id="capacitySpinner" editable="true" maxWidth="Infinity" styleClass="spinner"/>
+                            </VBox>
+                        </HBox>
+                        
+                        <VBox spacing="10">
+                            <Label text="Executive Description" styleClass="page-title" style="-fx-font-size: 14px;"/>
+                            <TextArea fx:id="descriptionArea" promptText="Enter full event details..." 
+                                      prefHeight="120" wrapText="true" styleClass="text-area"/>
+                        </VBox>
+                    </VBox>
+
+                    <Separator style="-fx-opacity: 0.1;"/>
+
+                    <!-- Section: Logistics -->
+                    <VBox spacing="20">
+                        <HBox spacing="10" style="-fx-alignment: CENTER_LEFT;">
+                            <Region styleClass="inline-icon, icon-events"/>
+                            <Label text="SCHEDULE &amp; TIMING" styleClass="page-subtitle" style="-fx-font-size: 11px; -fx-font-weight: bold; -fx-letter-spacing: 1.5;"/>
+                        </HBox>
+                        
+                        <HBox spacing="30">
+                            <VBox spacing="10" HBox.hgrow="ALWAYS">
+                                <Label text="START DATE" styleClass="page-subtitle" style="-fx-font-size: 10px; -fx-font-weight: bold; -fx-letter-spacing: 1.5;"/>
+                                <DatePicker fx:id="startDatePicker" promptText="Select Date" maxWidth="Infinity" styleClass="date-picker"/>
+                            </VBox>
+                            <VBox spacing="10" HBox.hgrow="ALWAYS">
+                                <Label text="START TIME" styleClass="page-subtitle" style="-fx-font-size: 10px; -fx-font-weight: bold; -fx-letter-spacing: 1.5;"/>
+                                <HBox spacing="8" style="-fx-alignment: CENTER_LEFT;">
+                                    <TextField fx:id="startTimeField" promptText="Select time" styleClass="text-field, time-picker-field" HBox.hgrow="ALWAYS"/>
+                                    <Button text="Pick" onAction="#handleStartTimePicker" styleClass="btn-secondary, btn-mini, time-picker-trigger"/>
+                                </HBox>
+                            </VBox>
+                        </HBox>
+                        
+                        <HBox spacing="30">
+                            <VBox spacing="10" HBox.hgrow="ALWAYS">
+                                <Label text="END DATE" styleClass="page-subtitle" style="-fx-font-size: 10px; -fx-font-weight: bold; -fx-letter-spacing: 1.5;"/>
+                                <DatePicker fx:id="endDatePicker" promptText="Select Date" maxWidth="Infinity" styleClass="date-picker"/>
+                            </VBox>
+                            <VBox spacing="10" HBox.hgrow="ALWAYS">
+                                <Label text="END TIME" styleClass="page-subtitle" style="-fx-font-size: 10px; -fx-font-weight: bold; -fx-letter-spacing: 1.5;"/>
+                                <HBox spacing="8" style="-fx-alignment: CENTER_LEFT;">
+                                    <TextField fx:id="endTimeField" promptText="Select time" styleClass="text-field, time-picker-field" HBox.hgrow="ALWAYS"/>
+                                    <Button text="Pick" onAction="#handleEndTimePicker" styleClass="btn-secondary, btn-mini, time-picker-trigger"/>
+                                </HBox>
+                            </VBox>
+                        </HBox>
+                    </VBox>
+
+                    <Separator style="-fx-opacity: 0.1;"/>
+
+                    <!-- Section: Location -->
+                    <VBox spacing="20">
+                        <HBox spacing="10" style="-fx-alignment: CENTER_LEFT;">
+                            <Region styleClass="inline-icon, icon-discover"/>
+                            <Label text="VENUE &amp; VISIBILITY" styleClass="page-subtitle" style="-fx-font-size: 11px; -fx-font-weight: bold; -fx-letter-spacing: 1.5;"/>
+                        </HBox>
+                        
+                        <HBox spacing="30">
+                            <CheckBox fx:id="inPersonCheckbox" text="In-Person Event" styleClass="check-box"/>
+                            <CheckBox fx:id="virtualCheckbox" text="Virtual Event" styleClass="check-box"/>
+                        </HBox>
+                        
+                        <VBox spacing="10">
+                            <Label text="EVENT VENUE / PHYSICAL ADDRESS" styleClass="page-subtitle" style="-fx-font-size: 10px; -fx-font-weight: bold; -fx-letter-spacing: 1.5;"/>
+                            <TextField fx:id="locationField" promptText="City, Country or Specific Venue" styleClass="text-field"/>
+                        </VBox>
+
+                        <HBox spacing="30">
+                            <VBox spacing="10" HBox.hgrow="ALWAYS">
+                                <Label text="VISIBILITY" styleClass="page-subtitle" style="-fx-font-size: 10px; -fx-font-weight: bold; -fx-letter-spacing: 1.5;"/>
+                                <ComboBox fx:id="visibilityCombo" maxWidth="Infinity" styleClass="combo-box" promptText="Select Visibility"/>
+                            </VBox>
+                        </HBox>
+
+                        <VBox fx:id="joinCodeContainer" spacing="10" visible="false" managed="false">
+                            <Label text="PRIVATE JOIN CODE" styleClass="page-title" style="-fx-font-size: 10px; -fx-font-weight: bold; -fx-text-fill: #1f57bf; -fx-letter-spacing: 1.5;"/>
+                            <HBox spacing="10" style="-fx-alignment: CENTER_LEFT;">
+                                <TextField fx:id="joinCodeField" editable="false" HBox.hgrow="ALWAYS" 
+                                           styleClass="text-field" style="-fx-font-family: 'Consolas'; -fx-font-weight: bold; -fx-text-fill: #214f98;"/>
+                                <Button text="Copy" styleClass="btn-secondary, btn-mini"/>
+                            </HBox>
+                            <Label text="Share this code with your guests to allow them to register." styleClass="page-subtitle" style="-fx-font-size: 11px;"/>
+                        </VBox>
+                    </VBox>
+
+                    <Region prefHeight="10"/>
+
+                    <!-- Action: Submission -->
+                    <HBox spacing="20" style="-fx-alignment: CENTER_RIGHT;">
+                        <Button fx:id="publishBtn" text="Initialize &amp; Publish Event" onAction="#handlePublish"
+                                styleClass="btn-primary" style="-fx-padding: 12 36; -fx-font-size: 14px;"/>
+                    </HBox>
+                </VBox>
+            </VBox>
+        </ScrollPane>
+    </center>
+</BorderPane>

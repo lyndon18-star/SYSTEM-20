@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx"
+            xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.gathergate.controller.VendorsController"
+            fx:id="root" minWidth="860" minHeight="560"
+            styleClass="page-root">
+
+    <top>
+        <HBox spacing="14" styleClass="page-header">
+            <VBox spacing="4">
+                <Label text="Vendors" styleClass="page-title"/>
+                <Label text="Manage service providers and contracts." styleClass="page-subtitle"/>
+            </VBox>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Button text="Add Vendor" styleClass="btn-primary"/>
+            <Button text="Back" onAction="#handleBack" styleClass="btn-secondary"/>
+        </HBox>
+    </top>
+
+    <center>
+        <VBox spacing="18" styleClass="page-content">
+            <VBox spacing="0" styleClass="card-surface" VBox.vgrow="ALWAYS" style="-fx-padding: 0;">
+                <HBox styleClass="card-header">
+                    <Label text="Vendor Portfolio" styleClass="card-header-label"/>
+                </HBox>
+                <TableView VBox.vgrow="ALWAYS" styleClass="table-view">
+                    <columns>
+                        <TableColumn text="Vendor Name" minWidth="220"/>
+                        <TableColumn text="Budget" minWidth="140"/>
+                        <TableColumn text="Status" minWidth="140"/>
+                        <TableColumn text="Contract" minWidth="180"/>
+                    </columns>
+                </TableView>
+            </VBox>
+        </VBox>
+    </center>
+</BorderPane>

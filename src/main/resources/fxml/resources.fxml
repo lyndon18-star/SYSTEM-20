@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx"
+            xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.gathergate.controller.ResourcesController"
+            fx:id="root" minWidth="860" minHeight="560"
+            styleClass="page-root">
+
+    <top>
+        <HBox spacing="14" styleClass="page-header">
+            <VBox spacing="4">
+                <Label text="Resources" styleClass="page-title"/>
+                <Label text="Track inventory and utilization of event resources." styleClass="page-subtitle"/>
+            </VBox>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Button text="Add Resource" styleClass="btn-primary"/>
+            <Button text="Back" onAction="#handleBack" styleClass="btn-secondary"/>
+        </HBox>
+    </top>
+
+    <center>
+        <VBox spacing="18" styleClass="page-content">
+            <VBox spacing="0" styleClass="card-surface" VBox.vgrow="ALWAYS" style="-fx-padding: 0;">
+                <HBox styleClass="card-header">
+                    <Label text="Resource Inventory" styleClass="card-header-label"/>
+                </HBox>
+                <TableView VBox.vgrow="ALWAYS" styleClass="table-view">
+                    <columns>
+                        <TableColumn text="Resource" minWidth="220"/>
+                        <TableColumn text="Type" minWidth="150"/>
+                        <TableColumn text="Available" minWidth="130"/>
+                        <TableColumn text="In Use" minWidth="130"/>
+                        <TableColumn text="Condition" minWidth="150"/>
+                    </columns>
+                </TableView>
+            </VBox>
+        </VBox>
+    </center>
+</BorderPane>

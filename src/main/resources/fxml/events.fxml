@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+
+<BorderPane xmlns="http://javafx.com/javafx"
+            xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.gathergate.controller.EventsController"
+            fx:id="root" minWidth="800" minHeight="500"
+            styleClass="page-root">
+
+    <!-- Top Navigation Bar (Slate & Snow) -->
+    <top>
+        <HBox spacing="14" styleClass="page-header">
+            <VBox spacing="2">
+                <Label text="My Events" styleClass="page-title" style="-fx-font-size: 20px;"/>
+            </VBox>
+            
+            <Region HBox.hgrow="ALWAYS"/>
+            
+            <Button fx:id="createEventBtn" onAction="#handleCreateEvent" text="+ Create New Event"
+                    styleClass="btn-primary" style="-fx-padding: 8 24; -fx-font-size: 12px;"/>
+                    
+            <Button fx:id="backBtn" onAction="#handleBack" text="Back"
+                    styleClass="btn-secondary" style="-fx-padding: 8 20; -fx-font-size: 12px; -fx-min-width: 100;">
+                <tooltip><Tooltip text="Return to Command Center"/></tooltip>
+            </Button>
+        </HBox>
+    </top>
+
+    <!-- Main Content Area (Slate & Snow) -->
+    <center>
+        <VBox spacing="32" styleClass="page-content">
+
+            <!-- Search & Filters Container (Premium Card) -->
+            <HBox spacing="16" styleClass="card-surface" style="-fx-alignment: CENTER_LEFT; -fx-padding: 12 24;">
+                <HBox spacing="12" style="-fx-alignment: CENTER_LEFT;">
+                    <Region styleClass="inline-icon, icon-search"/>
+                    <TextField fx:id="searchField" promptText="Search your portfolio..."
+                               prefWidth="300"
+                               styleClass="text-field"/>
+                    <Button text="Search" onAction="#handleSearch" styleClass="btn-secondary" style="-fx-padding: 6 16;"/>
+                </HBox>
+                
+                <Region HBox.hgrow="ALWAYS"/>
+                
+                <ComboBox fx:id="statusFilter" promptText="Filter Status" prefWidth="160"
+                          styleClass="combo-box"/>
+            </HBox>
+
+            <!-- Portfolio Table Card (Slate & Snow) -->
+            <VBox spacing="0" VBox.vgrow="ALWAYS" styleClass="card-surface" style="-fx-padding: 0;">
+                <!-- Table Header Content -->
+                <HBox styleClass="card-header">
+                    <Label text="Event Inventory" styleClass="card-header-label" style="-fx-font-size: 16px;"/>
+                    <Region HBox.hgrow="ALWAYS"/>
+                    <Label fx:id="eventCountLabel" styleClass="badge-pill"/>
+                </HBox>
+
+                <TableView fx:id="eventsTable" prefHeight="400" maxWidth="Infinity" VBox.vgrow="ALWAYS"
+                           styleClass="table-view">
+                    <columns>
+                        <TableColumn text="EVENT TITLE"   fx:id="colEvent"         minWidth="240" maxWidth="Infinity" sortable="false"/>
+                        <TableColumn text="SCHEDULE"      fx:id="colDate"          minWidth="160" maxWidth="Infinity" sortable="false"/>
+                        <TableColumn text="GUESTS"        fx:id="colRegistrations" minWidth="120" maxWidth="Infinity" sortable="false"/>
+                        <TableColumn text="EVENT STATUS" fx:id="colStatus"        minWidth="140" maxWidth="Infinity" sortable="false"/>
+                        <TableColumn text="MANAGEMENT"       fx:id="colActions"       minWidth="160" maxWidth="Infinity" sortable="false"/>
+                    </columns>
+                    <placeholder>
+                        <Label text="Portfolio empty. Create your first event to begin." styleClass="label-placeholder"/>
+                    </placeholder>
+                </TableView>
+            </VBox>
+
+            <!-- Participant Detail Section (Expandable) -->
+            <VBox fx:id="attendeeSection" spacing="20" visible="false" managed="false" styleClass="card-surface" style="-fx-padding: 32; -fx-border-width: 1 0 0 0;">
+                <HBox alignment="CENTER_LEFT" spacing="12">
+                    <Label fx:id="attendeeHeaderLabel" text="Event Participants" styleClass="card-header-label" style="-fx-font-size: 18px;"/>
+                    <Region HBox.hgrow="ALWAYS"/>
+                    <Button text="Close guest list" onAction="#handleCloseAttendees" 
+                            styleClass="btn-secondary" style="-fx-padding: 8 20; -fx-font-size: 11px;">
+                    </Button>
+                </HBox>
+
+                <TableView fx:id="attendeeTable" prefHeight="250" styleClass="table-view">
+                    <columns>
+                        <TableColumn text="NAME"             fx:id="colAttendeeName"   minWidth="200"/>
+                        <TableColumn text="EMAIL"            fx:id="colAttendeeEmail"  minWidth="250"/>
+                        <TableColumn text="ENROLL DATE"      fx:id="colAttendeeDate"   minWidth="150"/>
+                        <TableColumn text="STATUS"           fx:id="colAttendeeStatus" minWidth="120"/>
+                    </columns>
+                    <placeholder>
+                        <Label text="No participants identified for this event yet." styleClass="label-placeholder" style="-fx-font-size: 13px;"/>
+                    </placeholder>
+                </TableView>
+            </VBox>
+        </VBox>
+    </center>
+</BorderPane>
